@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;300;400;500;700;800&family=Outfit:wght@100;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Global Aesthetics Override */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #030303;
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Futuristic Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #030303;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 136, 0.15);
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 136, 0.45);
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+/* Futuristic Design Utilities */
+.glow-text {
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5),
+               0 0 20px rgba(0, 255, 136, 0.3),
+               0 0 30px rgba(0, 255, 136, 0.1);
+}
+
+.glow {
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.15),
+              0 0 30px rgba(0, 255, 136, 0.05);
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 25px rgba(0, 255, 136, 0.3),
+              0 0 50px rgba(0, 255, 136, 0.1);
+  border-color: rgba(0, 255, 136, 0.6) !important;
+}
+
+.glow-bg {
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.8);
+}
+
+/* Modern Cyberpunk Section Title */
+.section-title {
+  position: relative;
+  display: inline-block;
+  font-size: 2.25rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 3rem;
+  }
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(90deg, #00ff88, transparent);
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+}
+
+/* Custom CSS Background Gradients */
+.cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+}
+
+/* Neon Glow Animations */
+@keyframes neonPulse {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.neon-glow-blob {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: neonPulse 8s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
