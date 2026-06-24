@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FaTerminal } from 'react-icons/fa'
+import { FaTerminal, FaGithub, FaLinkedin, FaEnvelope, FaPhone } from 'react-icons/fa'
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -23,8 +23,9 @@ function Navbar() {
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
+    { name: 'Experience', href: '#experience' },
+    { name: 'Education', href: '#education' },
     { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
   ]
 
   return (
@@ -45,19 +46,58 @@ function Navbar() {
         </a>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex gap-8 text-sm uppercase tracking-widest font-mono">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <a
-                href={link.href}
-                className="relative py-2 text-gray-400 hover:text-green-400 transition-colors duration-300 group"
-              >
-                {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-green-400 transition-all duration-300 group-hover:w-full glow-bg"></span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="hidden md:flex items-center gap-6">
+          <ul className="flex gap-6 text-sm uppercase tracking-widest font-mono">
+            {navLinks.map((link) => (
+              <li key={link.name}>
+                <a
+                  href={link.href}
+                  className="relative py-2 text-gray-400 hover:text-green-400 transition-colors duration-300 group"
+                >
+                  {link.name}
+                  <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-green-400 transition-all duration-300 group-hover:w-full glow-bg"></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          
+          <div className="h-4 w-[1px] bg-green-500/30"></div>
+          
+          <div className="flex gap-4 text-gray-400 text-base">
+            <a
+              href="https://github.com/NChaitransai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-green-400 transition-colors duration-300"
+              title="GitHub"
+            >
+              <FaGithub />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/nuthakki-chaitran-sai-315818296"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-green-400 transition-colors duration-300"
+              title="LinkedIn"
+            >
+              <FaLinkedin />
+            </a>
+            <a
+              href="mailto:nuthakkichaitrans@gmail.com"
+              className="hover:text-green-400 transition-colors duration-300"
+              title="Email"
+            >
+              <FaEnvelope />
+            </a>
+            <a
+              href="tel:+918639462003"
+              className="hover:text-green-400 transition-colors duration-300"
+              title="Phone"
+            >
+              <FaPhone />
+            </a>
+          </div>
+        </div>
 
         {/* Mobile Menu Button */}
         <button
@@ -106,6 +146,43 @@ function Navbar() {
                 </li>
               ))}
             </ul>
+
+            <div className="my-6 border-t border-green-500/10 w-1/2 mx-auto"></div>
+            
+            <div className="flex justify-center gap-6 text-gray-400 text-xl">
+              <a
+                href="https://github.com/NChaitransai"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="hover:text-green-400 transition duration-300"
+              >
+                <FaGithub />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/nuthakki-chaitran-sai-315818296"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="hover:text-green-400 transition duration-300"
+              >
+                <FaLinkedin />
+              </a>
+              <a
+                href="mailto:nuthakkichaitrans@gmail.com"
+                onClick={() => setIsOpen(false)}
+                className="hover:text-green-400 transition duration-300"
+              >
+                <FaEnvelope />
+              </a>
+              <a
+                href="tel:+918639462003"
+                onClick={() => setIsOpen(false)}
+                className="hover:text-green-400 transition duration-300"
+              >
+                <FaPhone />
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

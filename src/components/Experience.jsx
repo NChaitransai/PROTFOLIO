@@ -3,13 +3,13 @@ import { FaBriefcase, FaGraduationCap, FaCertificate, FaCalendarAlt, FaMapMarker
 
 const workExperience = [
   {
-    role: 'AIML Engineer Intern',
+    role: 'Full Stack Python Developer Intern',
     company: 'Gen AI Lakes',
     duration: 'Jul 2025 – Feb 2026',
     location: 'Remote',
     bullets: [
-      'Contributed to advanced AI automation systems using LLM-powered workflows.',
-      'Developed high-performance REST APIs using FastAPI and integrated LangChain pipelines.',
+      'Contributed to AI automation systems using LLM-powered workflows.',
+      'Developed REST APIs using FastAPI and integrated LangChain pipelines.',
       'Built scalable AI services connected with MySQL databases.',
       'Collaborated with teams to optimize backend performance and deployment.',
     ],
@@ -32,11 +32,11 @@ const education = [
     details: 'Mathematics, Physics, Chemistry.',
   },
   {
-    degree: 'SSC (Secondary School Certificate)',
+    degree: 'SSC',
     institution: 'New Vision School, Khammam',
     duration: '2019 – 2020',
     grade: 'CGPA: 10 / 10',
-    details: 'Graduated with perfect academic score.',
+    details: 'Graduated with a perfect academic score.',
   },
 ]
 
@@ -77,12 +77,14 @@ function Experience() {
   }
 
   return (
-    <section id="experience" className="py-24 px-6 max-w-6xl mx-auto relative">
-      <div className="grid lg:grid-cols-12 gap-12">
-        {/* Left Column: Work Experience & Certifications */}
-        <div className="lg:col-span-6 space-y-12">
-          {/* Work Experience */}
-          <div>
+    <>
+      {/* Experience Section */}
+      <section id="experience" className="py-24 px-6 max-w-6xl mx-auto relative">
+        <div className="absolute top-[20%] right-[-10%] w-72 h-72 bg-[radial-gradient(circle_at_center,rgba(0,255,136,0.03)_0,transparent_75%)] pointer-events-none blur-3xl"></div>
+
+        <div className="grid lg:grid-cols-12 gap-12">
+          {/* Left Column: Work Experience */}
+          <div className="lg:col-span-7">
             <h2 className="section-title">Experience</h2>
             <motion.div
               variants={containerVariants}
@@ -99,29 +101,29 @@ function Experience() {
                 >
                   <div className="absolute top-0 left-0 w-[3px] h-full bg-gradient-to-b from-green-400 to-transparent"></div>
                   
-                  <div className="flex justify-between items-start flex-wrap gap-2 mb-4">
+                  <div className="flex justify-between items-start flex-wrap gap-4 mb-4">
                     <div>
                       <h3 className="text-xl font-bold font-mono text-white group-hover:text-green-400 transition duration-300">
                         {work.role}
                       </h3>
-                      <p className="text-sm font-semibold text-gray-300">{work.company}</p>
+                      <p className="text-sm font-semibold text-gray-300 mt-1">{work.company}</p>
                     </div>
-                    <div className="text-right font-mono text-xs text-gray-400">
+                    <div className="text-left font-mono text-xs text-gray-400">
                       <div className="flex items-center gap-1.5 justify-end">
                         <FaCalendarAlt className="text-green-400/60" />
                         <span>{work.duration}</span>
                       </div>
-                      <div className="flex items-center gap-1.5 justify-end mt-1">
+                      <div className="flex items-center gap-1.5 justify-end mt-1.5">
                         <FaMapMarkerAlt className="text-green-400/60" />
                         <span>{work.location}</span>
                       </div>
                     </div>
                   </div>
 
-                  <ul className="space-y-2.5 text-xs md:text-sm text-gray-400 leading-relaxed font-sans mt-4">
+                  <ul className="space-y-3 text-xs md:text-sm text-gray-400 leading-relaxed font-sans mt-6">
                     {work.bullets.map((bullet, bIndex) => (
-                      <li key={bIndex} className="flex gap-2 items-start">
-                        <span className="text-green-400 font-mono font-bold">▶</span>
+                      <li key={bIndex} className="flex gap-2.5 items-start">
+                        <span className="text-green-400 font-mono font-bold mt-0.5">▶</span>
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -131,8 +133,8 @@ function Experience() {
             </motion.div>
           </div>
 
-          {/* Certifications */}
-          <div>
+          {/* Right Column: Certifications */}
+          <div className="lg:col-span-5">
             <h2 className="section-title">Certifications</h2>
             <motion.div
               variants={containerVariants}
@@ -154,7 +156,7 @@ function Experience() {
                     <h4 className="text-sm font-bold text-white group-hover:text-green-400 transition duration-300">
                       {cert.title}
                     </h4>
-                    <p className="text-xs text-gray-400 font-mono mt-0.5">
+                    <p className="text-xs text-gray-400 font-mono mt-1">
                       {cert.provider} // {cert.date}
                     </p>
                   </div>
@@ -163,51 +165,63 @@ function Experience() {
             </motion.div>
           </div>
         </div>
+      </section>
 
-        {/* Right Column: Education Timeline */}
-        <div className="lg:col-span-6">
+      {/* Education Section */}
+      <section id="education" className="py-24 px-6 max-w-4xl mx-auto relative border-t border-green-500/10">
+        <div className="absolute top-[20%] left-[-10%] w-72 h-72 bg-[radial-gradient(circle_at_center,rgba(0,255,136,0.03)_0,transparent_75%)] pointer-events-none blur-3xl"></div>
+
+        <div className="text-center mb-16">
           <h2 className="section-title">Education</h2>
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-100px' }}
-            className="mt-8 border-l border-green-500/20 pl-6 space-y-6 relative"
-          >
-            {education.map((edu, index) => (
-              <motion.div
-                key={index}
-                variants={itemVariants}
-                className="relative group bg-neutral-900/30 border border-green-500/5 p-6 rounded-2xl hover:border-green-400/25 transition duration-300"
-              >
-                <div className="absolute -left-[31px] top-6 w-4 h-4 rounded-full bg-black border-2 border-green-400 shadow-[0_0_8px_rgba(0,255,136,0.6)]"></div>
-                
-                <div className="flex items-center gap-2 mb-1.5">
-                  <FaGraduationCap className="text-green-400 text-base" />
-                  <h3 className="text-base font-bold text-white group-hover:text-green-400 transition duration-300">
-                    {edu.degree}
-                  </h3>
+          <p className="text-gray-400 max-w-2xl mx-auto mt-4 font-mono text-sm">
+            // Academic milestones and educational trajectory.
+          </p>
+        </div>
+
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-100px' }}
+          className="border-l border-green-500/20 pl-6 md:pl-8 space-y-8 relative max-w-3xl mx-auto"
+        >
+          {education.map((edu, index) => (
+            <motion.div
+              key={index}
+              variants={itemVariants}
+              className="relative group bg-neutral-900/30 border border-green-500/5 p-6 rounded-2xl hover:border-green-400/25 transition duration-300"
+            >
+              {/* Timeline node */}
+              <div className="absolute -left-[31px] md:-left-[39px] top-6 w-4 h-4 rounded-full bg-black border-2 border-green-400 shadow-[0_0_8px_rgba(0,255,136,0.6)]"></div>
+              
+              <div className="flex items-center gap-2.5 mb-2">
+                <FaGraduationCap className="text-green-400 text-lg" />
+                <h3 className="text-base md:text-lg font-bold text-white group-hover:text-green-400 transition duration-300">
+                  {edu.degree}
+                </h3>
+              </div>
+              <p className="text-xs md:text-sm font-semibold text-gray-300 pl-7">{edu.institution}</p>
+              
+              <div className="flex justify-between items-center mt-4 pl-7 text-[10px] md:text-xs font-mono text-gray-400">
+                <div className="flex items-center gap-1.5">
+                  <FaCalendarAlt className="text-green-400/60" />
+                  <span>{edu.duration}</span>
                 </div>
-                <p className="text-xs font-semibold text-gray-300">{edu.institution}</p>
-                
-                <div className="flex justify-between items-center mt-3 text-[10px] font-mono text-gray-400">
-                  <div className="flex items-center gap-1">
-                    <FaCalendarAlt className="text-green-400/60" />
-                    <span>{edu.duration}</span>
-                  </div>
-                  <span className="text-green-400 px-1.5 py-0.5 rounded border border-green-500/10 bg-green-500/5">
-                    {edu.grade}
-                  </span>
-                </div>
-                <p className="mt-3 text-[11px] text-gray-400 leading-relaxed font-sans border-t border-green-500/5 pt-2.5">
+                <span className="text-green-400 px-2 py-0.5 rounded border border-green-500/10 bg-green-500/5">
+                  {edu.grade}
+                </span>
+              </div>
+              
+              {edu.details && (
+                <p className="mt-4 text-xs text-gray-400 leading-relaxed font-sans border-t border-green-500/5 pt-3 pl-7">
                   {edu.details}
                 </p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </div>
-    </section>
+              )}
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+    </>
   )
 }
 

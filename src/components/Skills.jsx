@@ -10,7 +10,7 @@ const skillCategories = [
   {
     title: 'Languages & Web Technologies',
     icon: <FaCode className="text-3xl text-green-400" />,
-    skills: ['Python', 'HTML', 'CSS', 'React.js', 'FastAPI'],
+    skills: ['Python', 'HTML', 'CSS', 'React.js', 'FastAPI', 'Flask'],
   },
   {
     title: 'Tools & DevOps',

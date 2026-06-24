@@ -107,10 +107,12 @@ function Hero() {
           </a>
 
           <a
-            href="#contact"
+            href="https://wa.me/918639462003"
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-8 py-3.5 bg-green-400 text-black hover:bg-green-300 rounded-xl font-bold transition-all duration-300 shadow-[0_0_20px_rgba(0,255,136,0.2)] hover:scale-105"
           >
-            Contact
+            Let's Chat
           </a>
         </motion.div>
 
